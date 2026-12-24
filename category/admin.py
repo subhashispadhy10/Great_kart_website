@@ -8,4 +8,3 @@ class category_Admin(admin.ModelAdmin):
     list_display=['id','category','cat_image']
     prepopulated_fields={'slug':('category',)}
     
-

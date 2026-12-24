@@ -75,7 +75,7 @@
 						<span class="price">$ {{ product.price }}</span>
 					</div> <!-- price-wrap.// -->
 				</div>
-				<a href="{{ product.get_url }}" class="btn btn-block btn-primary">View Details </a>
+				<a href="{% url 'product_details' product.category.slug product.slug %}" class="btn btn-block btn-primary">View Details </a>
 			</figcaption>
 		</figure>
 	</div> <!-- col.// -->
