@@ -54,81 +54,133 @@ $(document).ready(function() {
   <!-- navbar -->
  
  
-
+ 
 <header class="section-header">
+    <section class="header-main border-bottom">
+        <div class="container">
+            <div class="row align-items-center">
 
+                <!-- LOGO -->
+                <div class="col-6 col-lg-2">
+                    <a href="{% url 'home' %}" class="brand-wrap">
+                        <img class="logo"
+                             src="{% static 'images/logo.png' %}"
+                             alt="GreatKart">
+                    </a>
+                </div>
 
+                <!-- CATEGORY AND STORE -->
+                <div class="col-6 col-lg-2">
+                    <div class="d-flex justify-content-end justify-content-lg-start align-items-center">
 
-<section class="header-main border-bottom">
-  <div class="container">
-<div class="row align-items-center">
-  <div class="col-lg-2 col-md-3 col-6">
-    <a href="{% url 'home' %}" class="brand-wrap">
-      <img class="logo" src="{% static './images/logo.png' %}">
-    </a> <!-- brand-wrap.// -->
-  </div>
-  <div class="col-lg col-sm col-md col-6 flex-grow-0">
-    <div class="category-wrap dropdown d-inline-block float-right">
-      <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
-        <i class="fa fa-bars"></i> All category
-      </button>
-      <div class="dropdown-menu">
-        <a class="dropdown-item" href="{% url 'store' %}">All Products </a>
-        {% for i in link %}
-          <a class="dropdown-item" href="{% url 'store_category' i.slug %}">{{i.category}} </a>
-       {% endfor %}
-      </div>
-    </div>  <!-- category-wrap.// -->
-  </div> <!-- col.// -->
-  <a href="{% url 'store' %}" class="btn btn-outline-primary">Store</a>
-  <div class="col-lg  col-md-6 col-sm-12 col">
-    <form action="{% url 'search' %} " class="search" method='GET'>
-      <div class="input-group w-100">
-          <input type="text" class="form-control" style="width:60%;" placeholder="Search" name="keyword" required>
+                        <div class="category-wrap dropdown">
+                            <button type="button"
+                                    class="btn btn-primary btn-sm dropdown-toggle"
+                                    data-toggle="dropdown">
+                                <i class="fa fa-bars"></i>
+                                <span class="d-none d-sm-inline">All category</span>
+                            </button>
 
-          <div class="input-group-append">
-            <button class="btn btn-primary" type="submit">
-              <i class="fa fa-search"></i>
-            </button>
-          </div>
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item"
+                                   href="{% url 'store' %}">
+                                    All Products
+                                </a>
+
+                                {% for i in link %}
+                                    <a class="dropdown-item"
+                                       href="{% url 'store_category' i.slug %}">
+                                        {{ i.category }}
+                                    </a>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <a href="{% url 'store' %}"
+                           class="btn btn-outline-primary btn-sm ml-2">
+                            Store
+                        </a>
+
+                    </div>
+                </div>
+
+                <!-- SEARCH BAR -->
+                <div class="col-12 col-lg-5 mt-3 mt-lg-0">
+                    <form action="{% url 'search' %}" method="GET" class="search">
+                        <div class="input-group w-100">
+
+                            <input type="text"
+                                   class="form-control"
+                                   placeholder="Search products..."
+                                   name="keyword"
+                                   required>
+
+                            <div class="input-group-append">
+                                <button class="btn btn-primary" type="submit">
+                                    <i class="fa fa-search"></i>
+                                </button>
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+
+                <!-- ACCOUNT AND CART -->
+                <div class="col-12 col-lg-3 mt-3 mt-lg-0">
+                    <div class="d-flex justify-content-between justify-content-lg-end align-items-center">
+
+                        <!-- ACCOUNT -->
+                        <div class="widget-header">
+
+                            {% if request.user.is_authenticated %}
+
+                                <small class="title text-muted">
+                                    Welcome {{ request.user.first_name }}
+                                </small>
+
+                                <div>
+                                    <a href="{% url 'dashboard' %}">Dashboard</a>
+                                    <span class="dark-transp"> | </span>
+                                    <a href="{% url 'logout' %}">Logout</a>
+                                </div>
+
+                            {% else %}
+
+                                <small class="title text-muted">
+                                    Welcome Guest!
+                                </small>
+
+                                <div>
+                                    <a href="{% url 'login' %}">Sign in</a>
+                                    <span class="dark-transp"> | </span>
+                                    <a href="{% url 'registration' %}">Register</a>
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+                        <!-- CART -->
+                        <a href="{% url 'cart' %}"
+                           class="widget-header cart-widget ml-3">
+
+                            <div class="icon icon-sm rounded-circle border">
+                                <i class="fa fa-shopping-cart"></i>
+                            </div>
+
+                            <span class="badge badge-pill badge-danger notify">
+                                {{ cart_count }}
+                            </span>
+
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
         </div>
-    </form> <!-- search-wrap .end// -->
-  </div> <!-- col.// -->
-  <div class="col-lg-3 col-sm-6 col-8 order-2 order-lg-3">
-        <div class="d-flex justify-content-end mb-3 mb-lg-0">
-         
-          <div class="widget-header">
-            <small class="title text-muted">Welcome guest!</small>
-            <div>
-              <a href=" ">Sign in</a> <span class="dark-transp"> | </span>
-              <a href=" "> Register</a>
-            </div>
-          </div>
-        
-          <div class="widget-header">
-            <small class="title text-muted">Welcome  !</small>
-            <div>
-              <a href=" ">Dashboard</a> <span class="dark-transp"> | </span>
-              <a href=" "> Logout</a>
-            </div>
-          </div>
-         
-          <a href="{% url 'cart' %}" class="widget-header pl-3 ml-3">
-            <div class="icon icon-sm rounded-circle border"><i class="fa fa-shopping-cart"></i></div>
-            <span class="badge badge-pill badge-danger notify">{{cart_count}}</span>
-          </a>
-
-        </div> <!-- widgets-wrap.// -->
-
-      </div> <!-- col.// -->
-</div> <!-- row.// -->
-  </div> <!-- container.// -->
-</section> <!-- header-main .// -->
-
-
-
-
-</header> <!-- section-header.// -->
+    </section>
+</header>
 
   {% block content %}
   <!-- content -->
